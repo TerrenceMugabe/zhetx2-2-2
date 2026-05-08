@@ -1,0 +1,1799 @@
+
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ZhetX – Systems That Work. Revenue That Grows.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+  --bg:              #F8F9FA;
+  --surface:         #ffffff;
+  --surface-low:     #f1f3f5;
+  --surface-high:    #e9ecef;
+  --on-bg:           #212529;
+  --on-surface:      #212529;
+  --muted:           #495057;
+  --muted-light:     #868e96;
+  --border:          rgba(0,0,0,0.07);
+  --border-strong:   rgba(0,0,0,0.14);
+  --nav-bg:          rgba(248,249,250,0.82);
+  --nav-blur:        blur(24px) saturate(180%);
+  --footer-bg:       #0d0f14;
+  --footer-text:     rgba(255,255,255,0.5);
+
+  --primary:         #c0290a;
+  --primary-dark:    #9b1f07;
+  --primary-light:   #faecea;
+  --primary-mid:     rgba(192,41,10,0.12);
+  --primary-glow:    rgba(192,41,10,0.22);
+
+  --green:           #1db954;
+  --amber:           #f59e0b;
+
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:  0 6px 24px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-xl:  0 32px 80px rgba(0,0,0,0.12);
+
+  --r-xs:  6px;
+  --r-sm:  10px;
+  --r-md:  14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+  --r-pill: 999px;
+
+  --ease:     cubic-bezier(0.4,0,0.2,1);
+  --ease-out: cubic-bezier(0,0,0.2,1);
+  --t:        0.22s;
+  --t-md:     0.35s;
+
+  --nav-h: 68px;
+  --max-w: 1380px;
+  --pad-x: 20px;
+
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-7: 56px;
+  --sp-8: 64px;
+  --sp-10: 80px;
+  --sp-12: 96px;
+}
+@media(min-width:640px){ :root{ --pad-x: 32px; } }
+@media(min-width:1024px){ :root{ --pad-x: 56px; } }
+
+html.dark {
+  --bg:             #09090f;
+  --surface:        #111218;
+  --surface-low:    #16171f;
+  --surface-high:   #1d1e29;
+  --on-bg:          #eaedf5;
+  --on-surface:     #eaedf5;
+  --muted:          #7c85a0;
+  --muted-light:    #555e78;
+  --border:         rgba(255,255,255,0.07);
+  --border-strong:  rgba(255,255,255,0.13);
+  --nav-bg:         rgba(9,9,15,0.88);
+  --nav-blur:       blur(28px) saturate(200%);
+  --footer-bg:      #040408;
+  --primary-light:  rgba(192,41,10,0.18);
+  --primary-mid:    rgba(192,41,10,0.14);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:  0 6px 24px rgba(0,0,0,0.4);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.5);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--bg);
+  color:var(--on-surface);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background var(--t-md) var(--ease), color var(--t-md) var(--ease);
+}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+button{font-family:'Montserrat',sans-serif;cursor:pointer;border:none;background:none;}
+
+/* ═══════════════════════════════════════════════════
+   PAGE ENGINE
+═══════════════════════════════════════════════════ */
+.page{
+  display:none;
+  min-height:calc(100vh - var(--nav-h));
+  padding-top:var(--nav-h);
+  animation:pageIn 0.42s var(--ease-out) both;
+}
+.page.active{display:block;}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ═══════════════════════════════════════════════════
+   LAYOUT UTILS
+═══════════════════════════════════════════════════ */
+.container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding-left:var(--pad-x);
+  padding-right:var(--pad-x);
+}
+.section{padding:var(--sp-12) 0;}
+@media(min-width:1024px){.section{padding:112px 0;}}
+
+/* ═══════════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════════ */
+.display{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:900;
+  letter-spacing:-0.035em;
+  line-height:1.05;
+  color:var(--on-surface);
+}
+.display-xl{ font-size:clamp(2.8rem,7vw,6rem); }
+.display-lg{ font-size:clamp(2.2rem,5vw,4rem); }
+.display-md{ font-size:clamp(1.6rem,3vw,2.6rem); }
+.display-sm{ font-size:clamp(1.3rem,2.5vw,2rem); }
+
+.body-lg{font-size:1.05rem;line-height:1.75;}
+.body-md{font-size:0.92rem;line-height:1.7;}
+.body-sm{font-size:0.82rem;line-height:1.65;}
+
+.label{font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;}
+.label-sm{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;}
+.text-muted{color:var(--muted);}
+.text-primary{color:var(--primary);}
+.text-accent{color:var(--primary);}
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:var(--nav-h);
+  background:var(--nav-bg);
+  backdrop-filter:var(--nav-blur);
+  -webkit-backdrop-filter:var(--nav-blur);
+  border-bottom:1px solid var(--border);
+  transition:background var(--t-md), border-color var(--t-md);
+}
+.nav-inner{
+  max-width:var(--max-w);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:100%;padding:0 var(--pad-x);
+}
+.nav-logo{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:900;font-size:1.45rem;
+  letter-spacing:-0.04em;
+  color:var(--on-surface);
+  transition:color var(--t);
+  cursor:pointer;
+  user-select:none;
+}
+.nav-logo .x{color:var(--primary);}
+
+.nav-links{display:none;align-items:center;gap:2px;}
+@media(min-width:768px){.nav-links{display:flex;}}
+
+.nav-link{
+  position:relative;
+  font-size:0.76rem;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--muted);
+  padding:7px 13px;border-radius:var(--r-sm);
+  transition:color var(--t),background var(--t);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-link:hover{color:var(--on-surface);background:var(--surface-low);}
+.nav-link.active{color:var(--primary);}
+.nav-link.active::after{
+  content:'';
+  position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:16px;height:2px;
+  background:var(--primary);border-radius:2px;
+}
+
+.dd-wrap{position:relative;}
+.dd-btn{
+  display:flex;align-items:center;gap:3px;
+  font-size:0.76rem;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--muted);
+  padding:7px 13px;border-radius:var(--r-sm);
+  transition:color var(--t),background var(--t);
+  cursor:pointer;
+}
+.dd-btn:hover{color:var(--on-surface);background:var(--surface-low);}
+.dd-btn.active-page{color:var(--primary);}
+.dd-arrow{font-size:16px!important;transition:transform 0.25s var(--ease);margin-top:1px;}
+.dd-wrap.open .dd-arrow{transform:rotate(180deg);}
+.dd-panel{
+  position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(6px);
+  min-width:220px;
+  background:var(--surface);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow-lg);
+  padding:6px;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.2s,transform 0.2s;
+  z-index:600;
+}
+.dd-wrap.open .dd-panel{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0);}
+.dd-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:var(--r-sm);
+  font-size:0.82rem;font-weight:600;color:var(--on-surface);
+  transition:background var(--t),color var(--t);
+  cursor:pointer;
+}
+.dd-item:hover{background:var(--primary-light);color:var(--primary);}
+.dd-item .icon{font-size:18px!important;color:var(--primary);flex-shrink:0;}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+
+.theme-toggle{
+  position:relative;width:54px;height:28px;
+  background:var(--surface-high);border:1px solid var(--border);
+  border-radius:var(--r-pill);cursor:pointer;flex-shrink:0;
+  transition:background var(--t),border-color var(--t);
+}
+.theme-toggle-icons{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7px;pointer-events:none;
+}
+.theme-icon{font-size:12px;line-height:1;transition:opacity 0.3s;}
+.theme-toggle-knob{
+  position:absolute;width:20px;height:20px;
+  background:linear-gradient(135deg,var(--primary),#e03d18);
+  border-radius:50%;top:3px;left:3px;
+  transition:transform 0.3s var(--ease);z-index:2;
+  box-shadow:0 1px 4px rgba(0,0,0,0.25);
+}
+html.dark .theme-toggle-knob{transform:translateX(26px);}
+html.dark .theme-icon.sun{opacity:0.35;}
+html.light .theme-icon.moon{opacity:0.35;}
+
+.btn-nav{
+  display:none;
+  font-size:0.72rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:#fff;background:var(--primary);
+  padding:9px 20px;border-radius:var(--r-sm);
+  box-shadow:0 2px 10px var(--primary-glow);
+  transition:opacity var(--t),transform var(--t),box-shadow var(--t);
+  cursor:pointer;white-space:nowrap;
+}
+@media(min-width:1024px){.btn-nav{display:flex;align-items:center;gap:6px;}}
+.btn-nav:hover{opacity:0.88;box-shadow:0 4px 20px var(--primary-glow);}
+.btn-nav:active{transform:scale(0.97);}
+
+.hamburger{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  width:40px;height:40px;gap:5px;
+  background:var(--surface-low);border:1px solid var(--border);
+  border-radius:var(--r-sm);cursor:pointer;
+  transition:background var(--t);flex-shrink:0;
+}
+.hamburger:hover{background:var(--surface-high);}
+@media(min-width:768px){.hamburger{display:none;}}
+.hbar{
+  display:block;width:18px;height:1.5px;
+  background:var(--on-surface);border-radius:2px;
+  transition:transform 0.3s var(--ease),opacity 0.3s;
+}
+
+#mobile-menu{
+  position:fixed;top:var(--nav-h);left:0;right:0;
+  max-height:0;overflow:hidden;
+  background:var(--nav-bg);
+  backdrop-filter:var(--nav-blur);
+  -webkit-backdrop-filter:var(--nav-blur);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-md);
+  transition:max-height 0.38s var(--ease);
+  z-index:490;
+}
+#mobile-menu.open{max-height:520px;}
+.mob-inner{padding:var(--sp-2) 20px 28px;}
+.mob-section-label{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--muted);padding:16px 0 8px;
+}
+.mob-link{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 0;font-size:0.88rem;font-weight:600;
+  color:var(--on-surface);
+  border-bottom:1px solid var(--border);
+  transition:color var(--t);cursor:pointer;
+}
+.mob-link:last-of-type{border-bottom:none;}
+.mob-link:hover{color:var(--primary);}
+.mob-link .icon{font-size:18px!important;color:var(--primary);}
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Montserrat',sans-serif;
+  font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  border-radius:var(--r-sm);
+  cursor:pointer;border:none;
+  transition:opacity var(--t),transform var(--t),box-shadow var(--t),background var(--t),color var(--t),border-color var(--t);
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{
+  background:var(--primary);color:#fff;
+  font-size:0.78rem;padding:13px 28px;
+  box-shadow:0 3px 14px var(--primary-glow);
+}
+.btn-primary:hover{opacity:0.88;box-shadow:0 5px 22px var(--primary-glow);}
+.btn-primary.lg{font-size:0.85rem;padding:16px 36px;border-radius:var(--r-md);}
+.btn-primary.xl{font-size:0.88rem;padding:18px 44px;border-radius:var(--r-md);}
+.btn-ghost{
+  background:transparent;color:var(--on-surface);
+  font-size:0.85rem;padding:16px 36px;
+  border:1.5px solid var(--border-strong);
+  border-radius:var(--r-md);
+}
+.btn-ghost:hover{background:var(--surface-low);border-color:var(--primary);color:var(--primary);}
+
+/* ═══════════════════════════════════════════════════
+   CHIP
+═══════════════════════════════════════════════════ */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--primary-light);color:var(--primary);
+  padding:5px 14px;border-radius:var(--r-pill);
+  font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+}
+.chip .icon{font-size:13px!important;}
+
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:var(--sp-4);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--t),transform var(--t),border-color var(--t);
+}
+.card:hover{
+  box-shadow:var(--shadow-md);
+  transform:translateY(-3px);
+  border-color:rgba(192,41,10,0.18);
+}
+.card-icon{
+  width:48px;height:48px;
+  border-radius:var(--r-sm);
+  background:var(--primary-light);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:var(--sp-3);
+  transition:transform var(--t);
+}
+.card:hover .card-icon{transform:scale(1.08);}
+.card-icon .icon{font-size:22px!important;color:var(--primary);}
+.card-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;font-weight:800;
+  color:var(--on-surface);margin-bottom:10px;line-height:1.3;
+}
+.card-body{font-size:0.88rem;color:var(--muted);line-height:1.7;}
+
+/* ═══════════════════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════════════════ */
+.section-header{text-align:center;margin-bottom:var(--sp-8);}
+.section-header .chip{margin-bottom:var(--sp-3);}
+.section-header .display-lg{margin-bottom:var(--sp-2);}
+.section-desc{
+  font-size:1rem;color:var(--muted);line-height:1.75;
+  max-width:520px;margin:0 auto;
+}
+
+/* ═══════════════════════════════════════════════════
+   REVEAL ANIMATIONS
+═══════════════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 0.62s var(--ease), transform 0.62s var(--ease);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.08s;}
+.reveal-delay-2{transition-delay:0.16s;}
+.reveal-delay-3{transition-delay:0.24s;}
+.reveal-delay-4{transition-delay:0.32s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.fu{animation:fadeUp 0.7s var(--ease-out) both;}
+.fd-1{animation-delay:0.08s;}
+.fd-2{animation-delay:0.18s;}
+.fd-3{animation-delay:0.28s;}
+.fd-4{animation-delay:0.38s;}
+.fd-5{animation-delay:0.48s;}
+
+/* ═══════════════════════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════════════════════ */
+.alert-bar{
+  background:linear-gradient(120deg,#2e0400 0%,var(--primary) 100%);
+  border-radius:var(--r-lg);
+  padding:var(--sp-3) 28px;
+  display:flex;flex-direction:column;gap:var(--sp-2);
+  align-items:flex-start;margin-bottom:var(--sp-7);
+  position:relative;overflow:hidden;
+}
+@media(min-width:640px){.alert-bar{flex-direction:row;align-items:center;}}
+.alert-bar::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.alert-bar .warn{font-size:28px!important;color:#fff;flex-shrink:0;}
+.alert-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:900;color:#fff;line-height:1.3;}
+.alert-sub{font-size:0.82rem;color:rgba(255,255,255,0.8);margin-top:4px;line-height:1.5;}
+.alert-cta{
+  flex-shrink:0;background:#fff;color:var(--primary);
+  font-family:'Montserrat',sans-serif;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  padding:10px 20px;border-radius:var(--r-sm);border:none;cursor:pointer;white-space:nowrap;
+  transition:background var(--t);
+}
+.alert-cta:hover{background:#fef2f2;}
+
+/* Hero */
+.hero{
+  min-height:calc(100svh - var(--nav-h));
+  display:flex;align-items:center;
+  padding:var(--sp-7) 0 var(--sp-10);
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:var(--sp-3);
+}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:2px;background:var(--primary);border-radius:2px;flex-shrink:0;}
+.hero-title .accent{color:var(--primary);}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.15rem);font-weight:400;color:var(--muted);
+  line-height:1.75;max-width:520px;margin-bottom:var(--sp-6);
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;}
+
+.stats-strip{
+  display:flex;flex-wrap:wrap;gap:var(--sp-4);
+  margin-top:var(--sp-8);padding-top:var(--sp-6);
+  border-top:1px solid var(--border);
+}
+.stat-num{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:2.1rem;font-weight:900;letter-spacing:-0.04em;
+  color:var(--on-surface);line-height:1;
+}
+.stat-num span{color:var(--primary);}
+.stat-label{font-size:0.7rem;font-weight:600;color:var(--muted);margin-top:5px;letter-spacing:0.06em;}
+
+/* ── HERO VISUAL (new) ── */
+.hero-visual{display:none;position:relative;align-items:center;justify-content:center;}
+@media(min-width:1024px){.hero-visual{display:flex;}}
+
+/* Mock container — adapts to light/dark via CSS vars */
+.hero-mock-container {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', 'Montserrat', monospace;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Header bar */
+.hm-header {
+  background: var(--surface-low);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  gap: 6px;
+}
+.hm-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.hm-label {
+  font-size: 10px;
+  color: var(--muted-light);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-left: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* Body */
+.hm-body { padding: 22px; }
+
+/* Top icon row */
+.hm-icon-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.hm-icon-box {
+  flex: 1;
+  aspect-ratio: 1;
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t), background var(--t);
+  cursor: default;
+}
+.hm-icon-box.featured {
+  background: var(--primary-light);
+  border-color: rgba(192,41,10,0.25);
+}
+.hm-icon-box .icon { font-size: 24px !important; }
+.hm-icon-box.featured .icon { color: var(--primary); }
+.hm-icon-box:not(.featured) .icon { color: var(--muted-light); }
+
+/* Chart */
+.hm-chart {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.hm-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.hm-chart-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+}
+.hm-live-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+}
+.hm-live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: hmBlink 2s ease-in-out infinite;
+}
+@keyframes hmBlink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+/* Bars */
+.hm-bars {
+  display: flex;
+  align-items: flex-end;
+  height: 80px;
+  gap: 7px;
+}
+.hm-bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: var(--surface-high);
+  height: 0;
+  animation: hmBarGrow 1.2s cubic-bezier(0.17,0.67,0.83,0.67) forwards;
+}
+.hm-bar.active {
+  background: linear-gradient(180deg, var(--primary) 0%, #e03d18 100%);
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+@keyframes hmBarGrow {
+  from { height: 0; }
+  to   { height: var(--h); }
+}
+
+/* Footer stats */
+.hm-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hm-stat {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+}
+.hm-stat-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--on-surface);
+  line-height: 1;
+}
+.hm-stat-num span { color: var(--primary); }
+.hm-stat-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 5px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Terminal footer strip */
+.hm-terminal {
+  padding: 12px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-low);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hm-terminal-text {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted-light);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.hm-terminal-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: hmBlink 2s ease-in-out 0.5s infinite;
+}
+
+/* Floating badge */
+.hm-badge {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+  animation: float 5s ease-in-out 1.2s infinite;
+  z-index: 2;
+}
+.hm-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(135deg, var(--green), #16a34a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hm-badge-icon .icon { font-size: 18px !important; color: #fff; }
+.hm-badge-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'Montserrat', sans-serif;
+}
+.hm-badge-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--on-surface);
+  margin-top: 2px;
+}
+
+/* Why section */
+.why-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.why-noise{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:0.25;}
+
+/* ═══════════════════════════════════════════════════
+   SERVICES PAGE
+═══════════════════════════════════════════════════ */
+.service-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:var(--sp-4);
+  display:flex;flex-direction:column;gap:var(--sp-3);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--t),transform var(--t),border-color var(--t);
+}
+.service-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:rgba(192,41,10,0.2);}
+.service-body{flex:1;}
+.service-checklist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:var(--sp-3);}
+.service-checklist li{display:flex;align-items:center;gap:10px;font-size:0.84rem;font-weight:500;color:var(--muted);}
+.service-checklist .icon{font-size:18px!important;color:var(--primary);}
+
+.pricing-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-3);}
+@media(min-width:768px){.pricing-grid{grid-template-columns:repeat(3,1fr);}}
+.pricing-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r-xl);padding:36px 32px;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--t),transform var(--t),border-color var(--t);
+  position:relative;overflow:hidden;
+}
+.pricing-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.pricing-card.featured{
+  border-color:var(--primary);
+  background:linear-gradient(170deg,var(--primary-light) 0%,var(--surface) 40%);
+  box-shadow:0 8px 32px var(--primary-glow);
+}
+.pricing-badge{
+  position:absolute;top:20px;right:20px;
+  background:var(--primary);color:#fff;
+  font-size:0.6rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  padding:4px 12px;border-radius:var(--r-pill);
+}
+.pricing-plan{font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.pricing-price{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;letter-spacing:-0.04em;color:var(--on-surface);margin-bottom:6px;line-height:1;}
+.pricing-price .curr{font-size:1.4rem;vertical-align:top;margin-top:8px;}
+.pricing-price .amount{font-size:3.5rem;}
+.pricing-price .period{font-size:1rem;font-weight:500;color:var(--muted);}
+.pricing-sub{font-size:0.82rem;color:var(--muted);margin-bottom:28px;}
+.pricing-feats{list-style:none;display:flex;flex-direction:column;gap:12px;flex:1;margin-bottom:32px;}
+.pricing-feats li{display:flex;align-items:center;gap:10px;font-size:0.84rem;color:var(--muted);}
+.pricing-feats .icon{font-size:17px!important;color:var(--primary);}
+
+/* ═══════════════════════════════════════════════════
+   PORTFOLIO PAGE
+═══════════════════════════════════════════════════ */
+.port-uniform-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+@media(min-width:640px){ .port-uniform-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(min-width:1024px){ .port-uniform-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.port-card-uni {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: box-shadow var(--t), transform var(--t), border-color var(--t);
+  position: relative;
+}
+.port-card-uni:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: rgba(192,41,10,0.2);
+}
+.port-img-uni {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+.port-img-uni img {
+  transition: transform 0.6s var(--ease);
+  width: 100%; height: 100%; object-fit: cover;
+}
+.port-card-uni:hover .port-img-uni img { transform: scale(1.05); }
+.port-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--sp-3);
+}
+.port-card-uni:hover .port-overlay { opacity: 1; }
+.port-overlay-btn {
+  display: inline-flex;align-items:center;gap:6px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--r-sm);
+  color: #fff;
+  font-family:'Montserrat',sans-serif;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.port-overlay-btn:hover { background: rgba(255,255,255,0.28); }
+.port-overlay-btn .icon { font-size: 15px!important; }
+.port-body-uni {
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.port-tag {
+  display: inline-block;
+  background: var(--primary-light);color: var(--primary);
+  font-size: 0.62rem;font-weight: 700;letter-spacing: 0.18em;text-transform: uppercase;
+  padding: 4px 12px;border-radius: var(--r-pill);
+  margin-bottom: var(--sp-1);
+}
+.port-title {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: 1.05rem;font-weight:900;color: var(--on-surface);
+  line-height: 1.25;
+}
+.port-desc {
+  font-size: 0.84rem;color: var(--muted);line-height: 1.65;
+  margin-top: 4px;
+}
+.port-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--border);
+}
+.port-metric-inline {
+  display: flex;align-items:center;gap:6px;
+}
+.port-metric-inline .icon { font-size:16px!important;color:var(--primary); }
+.port-metric-num {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1.1rem;font-weight:900;color:var(--on-surface);letter-spacing:-0.03em;
+}
+.port-metric-label { font-size:0.68rem;font-weight:600;color:var(--muted); }
+.port-link {
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--primary);transition:gap var(--t);
+  cursor:pointer;white-space:nowrap;
+}
+.port-link:hover { gap:8px; }
+.port-link .icon { font-size:15px!important; }
+.port-featured {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-sm);
+  display:grid;
+  grid-template-columns:1fr;
+  transition:box-shadow var(--t),transform var(--t);
+  margin-bottom:var(--sp-3);
+}
+@media(min-width:900px){ .port-featured { grid-template-columns:1fr 1fr; } }
+.port-featured:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.port-featured-img { aspect-ratio:16/9;overflow:hidden;position:relative; }
+@media(min-width:900px){ .port-featured-img{aspect-ratio:auto;min-height:320px;} }
+.port-featured-img img{transition:transform 0.6s var(--ease);}
+.port-featured:hover .port-featured-img img{transform:scale(1.04);}
+.port-featured-body { padding:var(--sp-5);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-2); }
+.port-featured-title { font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.4rem,3vw,1.8rem);font-weight:900;color:var(--on-surface);line-height:1.15; }
+.load-more-wrap { display:flex;justify-content:center;margin-top:var(--sp-6); }
+.port-card-uni.port-hidden { display: none; }
+.port-card-uni.port-fade-in { animation: portFadeIn 0.5s var(--ease-out) both; }
+@keyframes portFadeIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+/* ═══════════════════════════════════════════════════
+   PROCESS PAGE
+═══════════════════════════════════════════════════ */
+.step-num{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:2.5rem;font-weight:900;letter-spacing:-0.06em;
+  color:var(--primary-light);flex-shrink:0;width:56px;
+  transition:color var(--t);
+}
+.card:hover .step-num{color:var(--primary);}
+.step-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface-low);border:1px solid var(--border);
+  padding:6px 14px;border-radius:var(--r-pill);
+  font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--muted);margin-top:var(--sp-2);
+}
+.step-badge .icon{font-size:14px!important;color:var(--primary);}
+.steps-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:1024px){.steps-grid{grid-template-columns:repeat(3,1fr);}}
+
+/* ═══════════════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-3);}
+@media(min-width:1024px){.contact-grid{grid-template-columns:2fr 3fr;}}
+.contact-info{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-4);box-shadow:var(--shadow-sm);}
+.contact-row{
+  display:flex;align-items:center;gap:var(--sp-2);
+  padding:14px 0;border-bottom:1px solid var(--border);
+  text-decoration:none;transition:color var(--t);cursor:pointer;
+}
+.contact-row:last-child{border-bottom:none;}
+.contact-row:hover .contact-main{color:var(--primary);}
+.contact-icon{
+  width:44px;height:44px;border-radius:var(--r-sm);
+  background:linear-gradient(135deg,var(--primary),#e03d18);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform var(--t);
+}
+.contact-row:hover .contact-icon{transform:scale(1.08);}
+.contact-icon .icon{font-size:20px!important;color:#fff;}
+.contact-tiny{font-size:0.62rem;font-weight:700;letter-spacing:0.17em;text-transform:uppercase;color:var(--muted);}
+.contact-main{font-size:0.88rem;font-weight:700;color:var(--on-surface);margin-top:2px;transition:color var(--t);}
+.next-steps{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.next-steps li{display:flex;align-items:flex-start;gap:12px;font-size:0.85rem;color:var(--muted);line-height:1.55;}
+.step-dot{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--primary),#e03d18);display:flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:900;color:#fff;margin-top:1px;}
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:36px;box-shadow:var(--shadow-sm);}
+.form-label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--on-surface);margin-bottom:8px;}
+.form-input{
+  width:100%;padding:13px 16px;
+  background:var(--surface-low);border:1.5px solid var(--border);
+  border-radius:var(--r-sm);color:var(--on-surface);
+  font-family:'Montserrat',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color var(--t),box-shadow var(--t);
+  appearance:none;-webkit-appearance:none;
+}
+.form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-mid);}
+.form-input::placeholder{color:var(--muted);opacity:0.7;}
+.form-input option{background:var(--surface);color:var(--on-surface);}
+.form-two{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:480px){.form-two{grid-template-columns:1fr 1fr;}}
+.error-msg{font-size:0.7rem;color:var(--primary);margin-top:6px;font-weight:600;display:none;}
+.error-msg.show{display:block;}
+.form-success{
+  display:none;background:rgba(29,185,84,0.08);
+  border:1.5px solid rgba(29,185,84,0.3);border-radius:var(--r-md);
+  padding:28px;text-align:center;margin-bottom:20px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CTA BLOCK
+═══════════════════════════════════════════════════ */
+.cta-block{
+  background:linear-gradient(135deg,var(--surface-low) 0%,var(--surface) 100%);
+  border:1px solid var(--border);border-radius:var(--r-xl);
+  padding:var(--sp-8) 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-block::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--primary-mid) 0%,transparent 70%);pointer-events:none;}
+.cta-block::after{content:'';position:absolute;bottom:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--primary-mid) 0%,transparent 70%);pointer-events:none;}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-0.035em;color:var(--on-surface);line-height:1.1;margin-bottom:var(--sp-3);}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer{background:var(--footer-bg);color:var(--footer-text);padding:72px var(--pad-x) 40px;}
+.footer-inner{max-width:var(--max-w);margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+@media(min-width:480px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(4,1fr);}}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:-0.04em;color:#fff;}
+.footer-logo .x{color:var(--primary);}
+.footer-tagline{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--primary);margin-top:5px;}
+.footer-desc{font-size:0.8rem;line-height:1.7;color:var(--footer-text);margin-top:14px;max-width:230px;}
+.footer-col-title{font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:16px;}
+.footer-link{display:block;font-size:0.84rem;color:var(--footer-text);padding:5px 0;transition:color var(--t);cursor:pointer;}
+.footer-link:hover{color:var(--primary);}
+.footer-hr{border:none;border-top:1px solid rgba(255,255,255,0.05);margin:48px 0 24px;}
+.footer-copy{font-size:0.76rem;color:rgba(255,255,255,0.25);}
+
+/* ═══════════════════════════════════════════════════
+   GRID HELPERS
+═══════════════════════════════════════════════════ */
+.grid-2{display:grid;grid-template-columns:1fr;gap:var(--sp-3);}
+@media(min-width:640px){.grid-2{grid-template-columns:repeat(2,1fr);}}
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); padding: 0 20px; }
+
+@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr);}}
+.grid-4{display:grid;grid-template-columns:1fr;gap:var(--sp-3);}
+@media(min-width:768px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1100px){.grid-4{grid-template-columns:repeat(4,1fr);}}
+
+/* ═══════════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════════ */
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin{animation:spin 1s linear infinite;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface-high);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--primary);}
+::selection{background:var(--primary);color:#fff;}
+
+/* ═══════════════════════════════════════════════════
+   ACCESSIBILITY
+═══════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
+}
+.skip-link {
+  position:absolute;top:-40px;left:16px;
+  background:var(--primary);color:#fff;
+  padding:8px 16px;border-radius:0 0 var(--r-sm) var(--r-sm);
+  font-size:0.8rem;font-weight:700;z-index:9999;
+  transition:top 0.2s;
+}
+.skip-link:focus { top:0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')" role="button" tabindex="0" aria-label="ZhetX Home">Zhet<span class="x">X</span></div>
+    <div class="nav-links" id="desktop-links" role="menubar">
+      <div class="dd-wrap" id="services-dd">
+        <button class="dd-btn" id="services-dd-btn" onclick="toggleDD()" aria-expanded="false" aria-haspopup="true" aria-controls="dd-panel">
+          Services
+          <span class="material-symbols-outlined dd-arrow" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="dd-panel" id="dd-panel" role="menu">
+          <div class="dd-item" role="menuitem" tabindex="0" onclick="showPage('services');closeDD()"><span class="material-symbols-outlined icon" aria-hidden="true">storefront</span>Web &amp; E-Commerce</div>
+          <div class="dd-item" role="menuitem" tabindex="0" onclick="showPage('services');closeDD()"><span class="material-symbols-outlined icon" aria-hidden="true">speed</span>System Optimisation</div>
+          <div class="dd-item" role="menuitem" tabindex="0" onclick="showPage('services');closeDD()"><span class="material-symbols-outlined icon" aria-hidden="true">trending_up</span>Growth &amp; Ads</div>
+          <div class="dd-item" role="menuitem" tabindex="0" onclick="showPage('services');closeDD()"><span class="material-symbols-outlined icon" aria-hidden="true">support_agent</span>Ongoing Support</div>
+        </div>
+      </div>
+      <div class="nav-link" id="nav-portfolio" role="menuitem" tabindex="0" onclick="showPage('portfolio')">Portfolio</div>
+      <div class="nav-link" id="nav-process"   role="menuitem" tabindex="0" onclick="showPage('process')">Process</div>
+      <div class="nav-link" id="nav-contact"   role="menuitem" tabindex="0" onclick="showPage('contact')">Contact</div>
+    </div>
+    <div class="nav-right">
+      <div class="theme-toggle" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="Toggle dark mode" tabindex="0">
+        <div class="theme-toggle-icons" aria-hidden="true">
+          <span class="theme-icon sun">☀️</span>
+          <span class="theme-icon moon">🌙</span>
+        </div>
+        <div class="theme-toggle-knob"></div>
+      </div>
+      <button class="btn-nav" onclick="showPage('contact')" aria-label="Get a free checkup">
+        <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">rocket_launch</span>
+        Free Checkup
+      </button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hbar" id="hb1"></span>
+        <span class="hbar" id="hb2"></span>
+        <span class="hbar" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mob-inner">
+      <div class="mob-section-label" aria-hidden="true">Services</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('services');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">storefront</span>Web &amp; E-Commerce</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('services');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">speed</span>Performance Fixes</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('services');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">trending_up</span>Growth &amp; Ads</div>
+      <div class="mob-section-label" aria-hidden="true">Navigate</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('portfolio');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">photo_library</span>Portfolio</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('process');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">route</span>Our Process</div>
+      <div class="mob-link" tabindex="0" role="button" onclick="showPage('contact');closeMenu()"><span class="material-symbols-outlined icon" aria-hidden="true">mail</span>Contact</div>
+      <button class="btn btn-primary" style="width:100%;margin-top:20px;padding:15px;font-size:0.82rem;" onclick="showPage('contact');closeMenu();">
+        Get My Free Checkup
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ PAGE: HOME ═══════════════════════ -->
+<div class="page active" id="page-home">
+  <main id="main-content">
+  <section class="hero" aria-label="Hero">
+    <div class="container" style="width:100%;">
+
+      <div class="alert-bar fu" role="alert">
+        <span class="material-symbols-outlined warn" aria-hidden="true">warning</span>
+        <div style="flex:1;">
+          <div class="alert-title">Stop Losing Money on Broken Systems!</div>
+          <div class="alert-sub">Your business only pays for systems that actually work. No stress, no messy workflows, no lost revenue.</div>
+        </div>
+        <button class="alert-cta" onclick="showPage('contact')">Fix It Now</button>
+      </div>
+
+      <div id="hero-grid" style="display:grid;gap:56px;align-items:center;">
+        <div>
+          <div class="hero-eyebrow fu fd-1">South African SMB Specialists</div>
+          <h1 class="display display-xl fu fd-2" style="margin-bottom:24px;">
+            Digital experiences<br>that <span class="accent">convert.</span>
+          </h1>
+          <p class="hero-sub fu fd-3">
+            We don't just build websites — we craft high-performance business assets. Fix, optimise, and grow your digital infrastructure without the stress.
+          </p>
+          <div class="hero-ctas fu fd-4">
+            <button class="btn btn-primary xl" onclick="showPage('contact')">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">rocket_launch</span>
+              Get a Free Checkup
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('process')">See How It Works</button>
+          </div>
+          <div class="stats-strip fu fd-5" aria-label="Key statistics">
+            <div><div class="stat-num">48<span>hr</span></div><div class="stat-label">Response Time</div></div>
+            <div><div class="stat-num">+140<span>%</span></div><div class="stat-label">Avg Conversion Lift</div></div>
+            <div><div class="stat-num">50<span>k+</span></div><div class="stat-label">Users Served</div></div>
+          </div>
+        </div>
+
+        <!-- ── NEW HERO VISUAL ── -->
+        <div class="hero-visual" id="hero-visual" aria-hidden="true">
+          <div style="position:relative;max-width:460px;width:100%;margin:0 auto;">
+
+            <div class="hero-mock-container">
+              <!-- Header bar -->
+              <div class="hm-header">
+                <div class="hm-dot" style="background:#444;"></div>
+                <div class="hm-dot" style="background:#333;"></div>
+                <div class="hm-dot" style="background:var(--primary);"></div>
+                <span class="hm-label">System_Initialize...</span>
+              </div>
+
+              <!-- Body -->
+              <div class="hm-body">
+                <!-- Icon row -->
+                <div class="hm-icon-row">
+                  <div class="hm-icon-box featured">
+                    <span class="material-symbols-outlined icon" aria-hidden="true">insights</span>
+                  </div>
+                  <div class="hm-icon-box">
+                    <span class="material-symbols-outlined icon" aria-hidden="true">api</span>
+                  </div>
+                  <div class="hm-icon-box">
+                    <span class="material-symbols-outlined icon" aria-hidden="true">security</span>
+                  </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="hm-chart">
+                  <div class="hm-chart-header">
+                    <span class="hm-chart-label">Data_Flow_Metrics</span>
+                    <div class="hm-live-pill">
+                      <div class="hm-live-dot"></div>
+                      Live
+                    </div>
+                  </div>
+                  <div class="hm-bars">
+                    <div class="hm-bar"        style="--h:40%; animation-delay:0.1s;"></div>
+                    <div class="hm-bar active" style="--h:75%; animation-delay:0.3s;"></div>
+                    <div class="hm-bar"        style="--h:55%; animation-delay:0.2s;"></div>
+                    <div class="hm-bar active" style="--h:90%; animation-delay:0.5s;"></div>
+                    <div class="hm-bar"        style="--h:65%; animation-delay:0.4s;"></div>
+                    <div class="hm-bar active" style="--h:80%; animation-delay:0.6s;"></div>
+                  </div>
+                </div>
+
+                <!-- Footer stats -->
+                <div class="hm-footer">
+                  <div class="hm-stat">
+                    <div class="hm-stat-num"><span>+</span>140%</div>
+                    <div class="hm-stat-label">Conversions</div>
+                  </div>
+                  <div class="hm-stat">
+                    <div class="hm-stat-num">48h</div>
+                    <div class="hm-stat-label">Response</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terminal strip -->
+              <div class="hm-terminal">
+                <span class="hm-terminal-text">&gt; Execute_Strategy</span>
+                <div class="hm-terminal-dot"></div>
+              </div>
+            </div>
+
+            <!-- Floating badge -->
+            <div class="hm-badge">
+              <div class="hm-badge-icon">
+                <span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>
+              </div>
+              <div>
+                <div class="hm-badge-tag">Audit Complete</div>
+                <div class="hm-badge-val">Revenue +140%</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- ── END HERO VISUAL ── -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why ZhetX -->
+  <section class="why-section" aria-labelledby="why-heading">
+    <div class="why-noise" aria-hidden="true"></div>
+    <div class="container section">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">verified</span>Why ZhetX</div>
+        <h2 class="display display-lg reveal" id="why-heading">Systems That Work.<br><span class="accent">Revenue That Grows.</span></h2>
+        <p class="section-desc reveal">We build, fix, and grow the digital systems your business depends on — so you stop losing money and start scaling.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal reveal-delay-1"><div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">web</span></div><div class="card-title">Websites That Make Money</div><p class="card-body">We build websites and online stores engineered to convert visitors into paying customers — not just pretty pages.</p></div>
+        <div class="card reveal reveal-delay-2"><div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">handyman</span></div><div class="card-title">Always Up to Date</div><p class="card-body">We work with vetted developers to keep your systems current, secure, and performing at their best — no surprises.</p></div>
+        <div class="card reveal reveal-delay-3"><div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">rocket_launch</span></div><div class="card-title">Growth Without Headaches</div><p class="card-body">More traffic, better content, smarter ads — without the overwhelm of managing it all yourself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA block -->
+  <section class="section" aria-label="Call to action">
+    <div class="container">
+      <div class="cta-block reveal">
+        <div class="chip" style="margin-bottom:24px;"><span class="material-symbols-outlined icon" aria-hidden="true">bolt</span>Ready to Grow?</div>
+        <div class="cta-title">Want Results <span class="text-accent">Without the Stress?</span></div>
+        <p style="font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 16px;line-height:1.75;">Start with a free checkup. Within 48 hours, you'll know exactly what's broken and how we can fix it.</p>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:40px;">No jargon. No hidden fees. Just clear solutions.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:1;">
+          <button class="btn btn-primary xl" onclick="showPage('contact')">Get My Free Checkup</button>
+          <button class="btn btn-ghost" onclick="showPage('process')">See Our Process</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Zhet<span class="x">X</span></div><div class="footer-tagline">Systems That Work. Revenue That Grows.</div><p class="footer-desc">Helping South African SMBs fix, optimise, and grow their digital infrastructure — without the stress.</p></div>
+        <div><div class="footer-col-title">Navigate</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('portfolio')">Portfolio</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('services')">Services</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('process')">Our Process</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('contact')">Contact</div></div>
+        <div><div class="footer-col-title">Contact</div><a href="mailto:hello@zhetx.co.za" class="footer-link">hello@zhetx.co.za</a><a href="tel:+27655811001" class="footer-link">+27 65 581 1001</a></div>
+        <div><div class="footer-col-title">Legal</div><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms of Service</a></div>
+      </div>
+      <hr class="footer-hr"/>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <p class="footer-copy">© 2025 ZhetX. All rights reserved.</p>
+        <p class="footer-copy">Systems That Work. Revenue That Grows.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════ PAGE: SERVICES ═══════════════════════ -->
+<div class="page" id="page-services">
+  <main>
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">widgets</span>What We Offer</div>
+        <h1 class="display display-lg reveal" id="services-heading">Services Built for <span class="accent">Real Results</span></h1>
+        <p class="section-desc reveal">Every service is designed to remove friction, generate revenue, and give you back your time.</p>
+      </div>
+      <div class="grid-2" style="gap:20px;">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">storefront</span></div>
+          <div class="service-body"><div class="card-title">E-Commerce &amp; Online Stores</div><p class="card-body">Fast, beautiful online stores that turn browsers into buyers. We handle everything from product pages to checkout optimisation.</p><ul class="service-checklist"><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Shopify &amp; WooCommerce</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Headless Commerce Migrations</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Conversion Rate Optimisation</li></ul></div>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="align-self:flex-start;">Get Started</button>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">speed</span></div>
+          <div class="service-body"><div class="card-title">Performance &amp; System Fixes</div><p class="card-body">Slow websites and broken workflows cost you money every day. We find every bottleneck and eliminate it fast.</p><ul class="service-checklist"><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Core Web Vitals Optimisation</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Workflow Automation</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Bug Fixes &amp; Error Recovery</li></ul></div>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="align-self:flex-start;">Get Started</button>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">ads_click</span></div>
+          <div class="service-body"><div class="card-title">Growth &amp; Paid Advertising</div><p class="card-body">Once your systems are solid, we pour fuel on the fire. Ads, SEO, and content that bring the right customers to your door.</p><ul class="service-checklist"><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Google &amp; Meta Ads</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>SEO &amp; Content Strategy</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Analytics &amp; Reporting</li></ul></div>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="align-self:flex-start;">Get Started</button>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="card-icon"><span class="material-symbols-outlined icon" aria-hidden="true">support_agent</span></div>
+          <div class="service-body"><div class="card-title">Ongoing Maintenance &amp; Support</div><p class="card-body">We stay in your corner. Monthly retainer plans that keep your systems updated, secure, and growing.</p><ul class="service-checklist"><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Monthly Retainer Plans</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Security &amp; Updates</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check_circle</span>Priority Response</li></ul></div>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="align-self:flex-start;">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section why-section" style="padding-top:0;" aria-labelledby="pricing-heading">
+    <div class="why-noise" aria-hidden="true"></div>
+    <div class="container" style="padding-top:80px;padding-bottom:80px;">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">payments</span>Transparent Pricing</div>
+        <h2 class="display display-lg reveal" id="pricing-heading">Simple, <span class="accent">Honest Plans</span></h2>
+        <p class="section-desc reveal">No hidden fees. No jargon. Pick the plan that fits your business stage.</p>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <div class="pricing-plan">Starter</div>
+          <div class="pricing-price"><span class="curr">R</span><span class="amount">4,999</span><span class="period">/once</span></div>
+          <div class="pricing-sub">Perfect for businesses getting started online</div>
+          <ul class="pricing-feats"><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Professional Website (5 pages)</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Mobile-Responsive Design</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Basic SEO Setup</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Contact Form Integration</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>1 Month Free Support</li></ul>
+          <button class="btn btn-ghost" onclick="showPage('contact')" style="width:100%;justify-content:center;">Get Started</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-plan">Growth</div>
+          <div class="pricing-price"><span class="curr">R</span><span class="amount">12,999</span><span class="period">/mo</span></div>
+          <div class="pricing-sub">For businesses ready to scale and convert</div>
+          <ul class="pricing-feats"><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Everything in Starter</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>E-Commerce Integration</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Google &amp; Meta Ads Management</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Conversion Rate Optimisation</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Monthly Performance Reports</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Priority Support (48hr SLA)</li></ul>
+          <button class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Get Started</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-plan">Enterprise</div>
+          <div class="pricing-price"><span style="font-family:'Plus Jakarta Sans';font-size:2.8rem;font-weight:900;letter-spacing:-0.04em;">Custom</span></div>
+          <div class="pricing-sub">Full-scale digital infrastructure management</div>
+          <ul class="pricing-feats"><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Everything in Growth</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Custom Integrations &amp; Automation</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Dedicated Account Manager</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>24hr Emergency Response</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Quarterly Business Reviews</li><li><span class="material-symbols-outlined icon" aria-hidden="true">check</span>Bespoke Strategy &amp; Roadmap</li></ul>
+          <button class="btn btn-ghost" onclick="showPage('contact')" style="width:100%;justify-content:center;">Talk to Us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Zhet<span class="x">X</span></div><div class="footer-tagline">Systems That Work. Revenue That Grows.</div><p class="footer-desc">Helping South African SMBs fix, optimise, and grow their digital infrastructure — without the stress.</p></div>
+        <div><div class="footer-col-title">Navigate</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('portfolio')">Portfolio</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('services')">Services</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('process')">Our Process</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('contact')">Contact</div></div>
+        <div><div class="footer-col-title">Contact</div><a href="mailto:hello@zhetx.co.za" class="footer-link">hello@zhetx.co.za</a><a href="tel:+27655811001" class="footer-link">+27 65 581 1001</a></div>
+        <div><div class="footer-col-title">Legal</div><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms of Service</a></div>
+      </div>
+      <hr class="footer-hr"/>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><p class="footer-copy">© 2025 ZhetX. All rights reserved.</p><p class="footer-copy">Systems That Work. Revenue That Grows.</p></div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════ PAGE: PORTFOLIO ═══════════════════════ -->
+<div class="page" id="page-portfolio">
+  <main>
+  <section class="section" aria-labelledby="portfolio-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">photo_library</span>Case Studies</div>
+        <h1 class="display display-lg reveal" id="portfolio-heading">High-Ticket <span class="accent">Results</span></h1>
+        <p class="section-desc reveal">Real work. Real outcomes. Built for South African businesses that needed more.</p>
+      </div>
+
+      <div class="port-featured reveal" role="article" aria-label="Lumière Boutique case study">
+        <div class="port-featured-img">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJPm_iILKKEDVpjMu8ND8NGpKn-m7kCw2prIzYzYeQD3KdPUwFJK1D8omXIAeLprG3Wj7ujTJ7RU204FroUGyjN3xNYU4O7RHKXlbhOF0PYIhD8mqR7-bIngtOJwxFZGvC6m9ePV-eAn_TSKoqW0jokqd4-hjaSY--XSxr2QQEv2vbZ0OZLxVdQQmazptUEHeGSl9e4onwZvs6PSxIWHy3hTzuLi-hcJGgA3SC9qPEuS1CuE96hdpgcPpMR0JQBjm_bez2r-HbpDo" alt="Lumière Boutique — E-Commerce headless migration project" loading="lazy"/>
+        </div>
+        <div class="port-featured-body">
+          <div class="port-tag">E-Commerce · Featured</div>
+          <div class="port-featured-title">Lumière Boutique</div>
+          <p class="port-desc" style="max-width:480px;">A seamless headless commerce migration that elevated the brand's digital presence to match their physical craftsmanship.</p>
+          <div class="port-metric-inline" style="margin:8px 0 16px;">
+            <span class="material-symbols-outlined icon" aria-hidden="true">trending_up</span>
+            <span class="port-metric-num">+140%</span>
+            <span class="port-metric-label" style="margin-left:4px;">Conversion Rate</span>
+          </div>
+          <a href="#contact" class="btn btn-primary" onclick="showPage('contact');return false;" target="_self" aria-label="View Lumière Boutique case study">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">open_in_new</span>
+            View Case Study
+          </a>
+        </div>
+      </div>
+
+      <div class="port-uniform-grid" id="port-grid" role="list" aria-label="Portfolio projects">
+        <article class="port-card-uni" role="listitem" aria-label="Vanguard Arch case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4TU83GDTGvgaXbhwoRRO_t9MmdXeVRGZ4OJ8upavjKMYJZB5z-cMSsu7wewlV2txd805oJzeQAjqeQ9efBzPCM5Xz5AUw2pM6yCCP3hCIarFBVlWtrjTfFb6NjIFIZcZiNTXURTV-M_y6J3RFpF5r6vNElS6t5-eWcB-qhTVtiAD4_rTNavQ5eXltd85TQcvJL2TJvH-9MiqJtFDRC8k0iVZWTdCxDSIXd3EjHDnkwiNOVoasmfDPCx-E0q16OHrNgRcz4uHYMc" alt="Vanguard Arch retail website" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Retail</div><div class="port-title">Vanguard Arch</div><p class="port-desc">Increased leads by 40% for a local retailer through optimised search UX and conversion-focused redesign.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">trending_up</span><span class="port-metric-num">+40%</span><span class="port-metric-label">&nbsp;Leads</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni" role="listitem" aria-label="Aura Dining case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFUqRZ4JHK7hEODmyrHEYQiiwUn5JjECkUrpvb8ozR6pDZ-4FsAglUGOJ8X9DO8MX8-RCnJ0mS1Qnapq9L4yWR5eT8NIZzQaIYIOBBcOSScaYbRL6zNWbhZ2jysy8MWRmm-Z_tfKhGE-pt8Aw8Gjz6c6Ssb40VTlmYq0" alt="Aura Dining restaurant website" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Hospitality</div><div class="port-title">Aura Dining</div><p class="port-desc">Boosted online reservations by 65% through a frictionless mobile booking journey and UX overhaul.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">restaurant</span><span class="port-metric-num">+65%</span><span class="port-metric-label">&nbsp;Bookings</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni" role="listitem" aria-label="Nebula AI case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy7PncLVY0YMEXTFJGNV2OQMg9cMqrGOPMKC9l4UuWidxYL8Qi93RvhL8Dh4I5FmMxlk0SPgjhQuLiueW-jw9TUyjmUgxuSWHyIoTKLKCZxVOokRHqyl3-ECID3Sagyaq6-5JaKxWJLJ6gh6vqQ1cZ7qXKCeE3Wiy5WkOeTQ7d5KyZyu2JBQmN0ePT-Hy-yejQekBGS6JAcHs6iE7MizoW79hcyOFw2IOR34xEzXprB4dq9VKq7Hs5uYtD3NF2G8NALLkirB3FxEI" alt="Nebula AI tech startup landing page" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Tech Startup</div><div class="port-title">Nebula AI</div><p class="port-desc">Refined brand identity and high-converting landing page for a Silicon Valley startup, driving 3× sign-up rate.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">auto_awesome</span><span class="port-metric-num">3×</span><span class="port-metric-label">&nbsp;Sign-ups</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni" role="listitem" aria-label="Zenith Capital case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh6XtahXkaN3r-eyf9RORPeI-8a9A6uz2XkQmh3Xtudz0M0Vh1DX0HifjNaB35etAL-iIHUq3odcEXEq5b13bbCcde2vYpVPIbypWVvZBZYwIBdNszAJw_KsMuk94MRklff8dMMTrwdHTKJkV7JS-UN3N35lXQxKyC9XUB9EOfbNYVx7CFgOx8vms9qLWegLq3mL_UrpaZPHenV66VVpg6YL7DzNWbhZ2jysy8MWRmm-Z_tfKhGE-pt8Aw8Gjz6c6Ssb40VTlmYq0" alt="Zenith Capital fintech dashboard" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Fintech</div><div class="port-title">Zenith Capital</div><p class="port-desc">User-centric wealth dashboard that simplified complex data for 50,000+ users with 15ms response times.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">people</span><span class="port-metric-num">50k+</span><span class="port-metric-label">&nbsp;Users</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni" role="listitem" aria-label="TerraGreen case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4TU83GDTGvgaXbhwoRRO_t9MmdXeVRGZ4OJ8upavjKMYJZB5z-cMSsu7wewlV2txd805oJzeQAjqeQ9efBzPCM5Xz5AUw2pM6yCCP3hCIarFBVlWtrjTfFb6NjIFIZcZiNTXURTV-M_y6J3RFpF5r6vNElS6t5-eWcB-qhTVtiAD4_rTNavQ5eXltd85TQcvJL2TJvH-9MiqJtFDRC8k0iVZWTdCxDSIXd3EjHDnkwiNOVoasmfDPCx-E0q16OHrNgRcz4uHYMc" alt="TerraGreen sustainability brand" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Sustainability</div><div class="port-title">TerraGreen Co.</div><p class="port-desc">Complete brand identity and e-commerce rollout for a Cape Town sustainability startup entering the market.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">eco</span><span class="port-metric-num">+88%</span><span class="port-metric-label">&nbsp;Revenue</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni" role="listitem" aria-label="Apex Logistics case study">
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFUqRZ4JHK7hEODmyrHEYQiiwUn5JjECkUrpvb8ozR6pDZ-4FsAglUGOJ8X9DO8MX8-RCnJ0mS1Qnapq9L4yWR5eT8NIZzQaIYIOBBcOSScaYbRL6zNWbhZ2jysy8MWRmm-Z_tfKhGE-pt8Aw8Gjz6c6Ssb40VTlmYq0" alt="Apex Logistics B2B platform" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">B2B / Logistics</div><div class="port-title">Apex Logistics</div><p class="port-desc">Rebuilt B2B client portal, automating quotes and tracking — saving the team 20+ hours per week in manual work.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">schedule</span><span class="port-metric-num">20h+</span><span class="port-metric-label">&nbsp;Saved/wk</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni port-hidden" role="listitem" aria-label="Solara Health case study" data-extra>
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy7PncLVY0YMEXTFJGNV2OQMg9cMqrGOPMKC9l4UuWidxYL8Qi93RvhL8Dh4I5FmMxlk0SPgjhQuLiueW-jw9TUyjmUgxuSWHyIoTKLKCZxVOokRHqyl3-ECID3Sagyaq6-5JaKxWJLJ6gh6vqQ1cZ7qXKCeE3Wiy5WkOeTQ7d5KyZyu2JBQmN0ePT-Hy-yejQekBGS6JAcHs6iE7MizoW79hcyOFw2IOR34xEzXprB4dq9VKq7Hs5uYtD3NF2G8NALLkirB3FxEI" alt="Solara Health wellness platform" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Health &amp; Wellness</div><div class="port-title">Solara Health</div><p class="port-desc">Digital patient intake system that reduced admin overhead by 60% for a Joburg wellness clinic.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">health_and_safety</span><span class="port-metric-num">−60%</span><span class="port-metric-label">&nbsp;Admin</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni port-hidden" role="listitem" aria-label="Crestwood Realty case study" data-extra>
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4TU83GDTGvgaXbhwoRRO_t9MmdXeVRGZ4OJ8upavjKMYJZB5z-cMSsu7wewlV2txd805oJzeQAjqeQ9efBzPCM5Xz5AUw2pM6yCCP3hCIarFBVlWtrjTfFb6NjIFIZcZiNTXURTV-M_y6J3RFpF5r6vNElS6t5-eWcB-qhTVtiAD4_rTNavQ5eXltd85TQcvJL2TJvH-9MiqJtFDRC8k0iVZWTdCxDSIXd3EjHDnkwiNOVoasmfDPCx-E0q16OHrNgRcz4uHYMc" alt="Crestwood Realty property portal" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Real Estate</div><div class="port-title">Crestwood Realty</div><p class="port-desc">Property listing portal with advanced search and virtual tour integration — doubled qualified lead volume in 90 days.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">home</span><span class="port-metric-num">2×</span><span class="port-metric-label">&nbsp;Leads</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+        <article class="port-card-uni port-hidden" role="listitem" aria-label="Mzansi Legal case study" data-extra>
+          <div class="port-img-uni"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFUqRZ4JHK7hEODmyrHEYQiiwUn5JjECkUrpvb8ozR6pDZ-4FsAglUGOJ8X9DO8MX8-RCnJ0mS1Qnapq9L4yWR5eT8NIZzQaIYIOBBcOSScaYbRL6zNWbhZ2jysy8MWRmm-Z_tfKhGE-pt8Aw8Gjz6c6Ssb40VTlmYq0" alt="Mzansi Legal firm website" loading="lazy"/><div class="port-overlay" aria-hidden="true"><button class="port-overlay-btn" tabindex="-1" onclick="showPage('contact')"><span class="material-symbols-outlined icon">open_in_new</span>Case Study</button></div></div>
+          <div class="port-body-uni"><div><div class="port-tag">Legal / Professional</div><div class="port-title">Mzansi Legal</div><p class="port-desc">Modern firm website with client intake automation — consultations booked online increased 120% in 60 days.</p></div><div class="port-card-footer"><div class="port-metric-inline"><span class="material-symbols-outlined icon" aria-hidden="true">gavel</span><span class="port-metric-num">+120%</span><span class="port-metric-label">&nbsp;Bookings</span></div><a href="#contact" class="port-link" onclick="showPage('contact');return false;" target="_self">View Study <span class="material-symbols-outlined icon" aria-hidden="true">chevron_right</span></a></div></div>
+        </article>
+      </div>
+
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button class="btn btn-ghost" id="load-more-btn" onclick="loadMoreProjects()" aria-label="Load more portfolio projects" aria-controls="port-grid">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">expand_more</span>
+          View More Projects
+        </button>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Zhet<span class="x">X</span></div><div class="footer-tagline">Systems That Work. Revenue That Grows.</div><p class="footer-desc">Helping South African SMBs fix, optimise, and grow their digital infrastructure — without the stress.</p></div>
+        <div><div class="footer-col-title">Navigate</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('portfolio')">Portfolio</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('services')">Services</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('process')">Our Process</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('contact')">Contact</div></div>
+        <div><div class="footer-col-title">Contact</div><a href="mailto:hello@zhetx.co.za" class="footer-link">hello@zhetx.co.za</a><a href="tel:+27655811001" class="footer-link">+27 65 581 1001</a></div>
+        <div><div class="footer-col-title">Legal</div><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms of Service</a></div>
+      </div>
+      <hr class="footer-hr"/>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><p class="footer-copy">© 2025 ZhetX. All rights reserved.</p><p class="footer-copy">Systems That Work. Revenue That Grows.</p></div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════ PAGE: PROCESS ═══════════════════════ -->
+<div class="page" id="page-process">
+  <main>
+  <section class="section" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">route</span>Our Process</div>
+        <h1 class="display display-lg reveal" id="process-heading">How Does It Work? <span class="accent">Simple and Smart.</span></h1>
+        <p class="section-desc reveal">Three clear steps from broken to booming — no jargon, no drama.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="card reveal reveal-delay-1" style="padding:36px;"><div style="display:flex;align-items:flex-start;gap:20px;"><div class="step-num" aria-hidden="true">01</div><div style="flex:1;"><div class="card-title" style="font-size:1.1rem;margin-bottom:10px;">Find the Problems</div><p class="card-body">We check your website, online store, or business processes. Every slow point, every leak, every "oops" gets found. Think of it like a health check — but for your business.</p><div class="step-badge"><span class="material-symbols-outlined icon" aria-hidden="true">search</span>Deep Audit</div></div></div></div>
+        <div class="card reveal reveal-delay-2" style="padding:36px;"><div style="display:flex;align-items:flex-start;gap:20px;"><div class="step-num" aria-hidden="true">02</div><div style="flex:1;"><div class="card-title" style="font-size:1.1rem;margin-bottom:10px;">Fix and Improve</div><p class="card-body">We clean up the messy parts, make your workflows smooth, and set up systems that actually work. Your website loads fast, your business runs better, and you stop losing money to mistakes.</p><div class="step-badge"><span class="material-symbols-outlined icon" aria-hidden="true">build</span>Clean &amp; Optimise</div></div></div></div>
+        <div class="card reveal reveal-delay-3" style="padding:36px;"><div style="display:flex;align-items:flex-start;gap:20px;"><div class="step-num" aria-hidden="true">03</div><div style="flex:1;"><div class="card-title" style="font-size:1.1rem;margin-bottom:10px;">Grow Your Business</div><p class="card-body">Once everything is solid, we help you scale. For online stores: more visitors, better content, and ads that sell. For other businesses: improved processes that turn effort into results.</p><div class="step-badge"><span class="material-symbols-outlined icon" aria-hidden="true">trending_up</span>Scale &amp; Grow</div></div></div></div>
+      </div>
+      <div class="cta-block reveal" style="margin-top:64px;">
+        <div class="chip" style="margin-bottom:24px;"><span class="material-symbols-outlined icon" aria-hidden="true">bolt</span>Start Today</div>
+        <div class="cta-title">Ready to Start <span class="text-accent">Your Journey?</span></div>
+        <p style="font-size:1rem;color:var(--muted);max-width:460px;margin:0 auto 40px;line-height:1.75;position:relative;z-index:1;">Book your free checkup and we'll get started within 48 hours.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:1;">
+          <button class="btn btn-primary xl" onclick="showPage('contact')">Get My Free Checkup</button>
+          <button class="btn btn-ghost" onclick="showPage('portfolio')">See Our Work</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Zhet<span class="x">X</span></div><div class="footer-tagline">Systems That Work. Revenue That Grows.</div><p class="footer-desc">Helping South African SMBs fix, optimise, and grow their digital infrastructure — without the stress.</p></div>
+        <div><div class="footer-col-title">Navigate</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('portfolio')">Portfolio</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('services')">Services</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('process')">Our Process</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('contact')">Contact</div></div>
+        <div><div class="footer-col-title">Contact</div><a href="mailto:hello@zhetx.co.za" class="footer-link">hello@zhetx.co.za</a><a href="tel:+27655811001" class="footer-link">+27 65 581 1001</a></div>
+        <div><div class="footer-col-title">Legal</div><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms of Service</a></div>
+      </div>
+      <hr class="footer-hr"/>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><p class="footer-copy">© 2025 ZhetX. All rights reserved.</p><p class="footer-copy">Systems That Work. Revenue That Grows.</p></div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════ PAGE: CONTACT ═══════════════════════ -->
+<div class="page" id="page-contact">
+  <main>
+  <section class="section why-section" aria-labelledby="contact-heading">
+    <div class="why-noise" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="chip reveal"><span class="material-symbols-outlined icon" aria-hidden="true">mail</span>Get In Touch</div>
+        <h1 class="display display-lg reveal" id="contact-heading">Let's Fix Your Business <span class="accent">Together</span></h1>
+        <p class="section-desc reveal">Send us a message or reach out directly. We respond within 48 hours — with real answers, not auto-replies.</p>
+      </div>
+      <div class="contact-grid">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="contact-info reveal">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:800;color:var(--on-surface);margin-bottom:20px;">Direct Contact</div>
+            <a href="mailto:hello@zhetx.co.za" class="contact-row" aria-label="Email us at hello@zhetx.co.za"><div class="contact-icon"><span class="material-symbols-outlined icon" aria-hidden="true">mail</span></div><div><div class="contact-tiny">Email Us</div><div class="contact-main">hello@zhetx.co.za</div></div></a>
+            <a href="tel:+27655811001" class="contact-row" aria-label="Call us at +27 65 581 1001"><div class="contact-icon"><span class="material-symbols-outlined icon" aria-hidden="true">phone</span></div><div><div class="contact-tiny">Call Us</div><div class="contact-main">+27 65 581 1001</div></div></a>
+            <div class="contact-row" style="cursor:default;"><div style="display:flex;align-items:center;gap:10px;"><div style="width:8px;height:8px;background:var(--green);border-radius:50%;animation:hmBlink 2s ease-in-out infinite;" aria-hidden="true"></div><div><div class="contact-tiny">Response Time</div><div class="contact-main">Within 48 hours, guaranteed</div></div></div></div>
+          </div>
+          <div class="contact-info reveal reveal-delay-1">
+            <div class="label-sm text-muted" style="margin-bottom:16px;">What Happens Next</div>
+            <ol class="next-steps">
+              <li><div class="step-dot" aria-hidden="true">1</div>We review your business situation</li>
+              <li><div class="step-dot" aria-hidden="true">2</div>You get a free audit report within 48hrs</li>
+              <li><div class="step-dot" aria-hidden="true">3</div>We discuss clear, jargon-free solutions</li>
+            </ol>
+          </div>
+        </div>
+        <div class="form-card reveal reveal-delay-2">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:800;color:var(--on-surface);margin-bottom:28px;">Request Your Free Checkup</div>
+          <form id="contact-form" novalidate onsubmit="handleSubmit(event)" aria-label="Contact form">
+            <div style="display:flex;flex-direction:column;gap:20px;" id="form-fields">
+              <div class="form-two">
+                <div><label class="form-label" for="name">Full Name *</label><input type="text" id="name" name="name" placeholder="Jane Smith" class="form-input" required minlength="2" aria-required="true" autocomplete="name"/><div class="error-msg" id="name-error" role="alert">Please enter your full name.</div></div>
+                <div><label class="form-label" for="email">Email Address *</label><input type="email" id="email" name="email" placeholder="jane@company.com" class="form-input" required aria-required="true" autocomplete="email"/><div class="error-msg" id="email-error" role="alert">Please enter a valid email address.</div></div>
+              </div>
+              <div><label class="form-label" for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+27 65 000 0000" class="form-input" autocomplete="tel"/></div>
+              <div><label class="form-label" for="business-type">Business Type *</label><select id="business-type" name="business-type" class="form-input" required aria-required="true"><option value="" disabled selected>Select your business type</option><option value="ecommerce">Online Store / E-Commerce</option><option value="service">Service Business</option><option value="restaurant">Restaurant / Hospitality</option><option value="saas">Tech / SaaS</option><option value="other">Other</option></select><div class="error-msg" id="type-error" role="alert">Please select your business type.</div></div>
+              <div><label class="form-label" for="message">What's broken? Tell us your biggest problem. *</label><textarea id="message" name="message" rows="4" placeholder="e.g. My website is slow, I'm losing cart abandonments, my booking system is broken..." class="form-input" required minlength="20" style="resize:vertical;min-height:110px;" aria-required="true"></textarea><div class="error-msg" id="message-error" role="alert">Please describe your problem (at least 20 characters).</div></div>
+            </div>
+            <div id="form-success" class="form-success" role="status" aria-live="polite">
+              <span class="material-symbols-outlined" style="font-size:44px;color:var(--green);" aria-hidden="true">check_circle</span>
+              <div style="font-weight:800;font-size:1rem;color:var(--on-surface);margin-top:10px;">Message Sent!</div>
+              <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">We'll get back to you within 48 hours with your free audit.</div>
+            </div>
+            <button type="submit" id="submit-btn" class="btn btn-primary" style="width:100%;padding:16px;font-size:0.82rem;margin-top:24px;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">send</span>
+              Send My Request
+            </button>
+            <p style="font-size:0.7rem;text-align:center;color:var(--muted);margin-top:14px;">No spam. No hidden fees. Just clear solutions. — <strong>ZhetX</strong></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Zhet<span class="x">X</span></div><div class="footer-tagline">Systems That Work. Revenue That Grows.</div><p class="footer-desc">Helping South African SMBs fix, optimise, and grow their digital infrastructure — without the stress.</p></div>
+        <div><div class="footer-col-title">Navigate</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('portfolio')">Portfolio</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('services')">Services</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('process')">Our Process</div><div class="footer-link" tabindex="0" role="button" onclick="showPage('contact')">Contact</div></div>
+        <div><div class="footer-col-title">Contact</div><a href="mailto:hello@zhetx.co.za" class="footer-link">hello@zhetx.co.za</a><a href="tel:+27655811001" class="footer-link">+27 65 581 1001</a></div>
+        <div><div class="footer-col-title">Legal</div><a href="#" class="footer-link">Privacy Policy</a><a href="#" class="footer-link">Terms of Service</a></div>
+      </div>
+      <hr class="footer-hr"/>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><p class="footer-copy">© 2065 ZhetX. All rights reserved.</p><p class="footer-copy">Systems That Work. Revenue That Grows.</p></div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+/* ── THEME ── */
+(function(){
+  const saved = localStorage.getItem('zhetx-theme');
+  const dark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+  if(saved==='dark'||(!saved&&dark)){
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
+  } else {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
+  }
+  const toggle = document.querySelector('.theme-toggle');
+  if(toggle) toggle.setAttribute('aria-checked', document.documentElement.classList.contains('dark'));
+})();
+
+function toggleTheme(){
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.documentElement.classList.toggle('light',!isDark);
+  localStorage.setItem('zhetx-theme',isDark?'dark':'light');
+  const toggle = document.querySelector('.theme-toggle');
+  if(toggle) toggle.setAttribute('aria-checked', isDark);
+}
+
+/* ── PAGE NAVIGATION ── */
+const PAGES = ['home','services','portfolio','process','contact'];
+let currentPage = 'home';
+
+function showPage(id){
+  if(!PAGES.includes(id)) return;
+  if(currentPage===id){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const prev = document.getElementById('page-'+currentPage);
+  if(prev){ prev.classList.remove('active'); }
+  const next = document.getElementById('page-'+id);
+  if(next){ next.classList.add('active'); }
+  currentPage = id;
+  updateNavLinks(id);
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(()=> initReveals(next), 60);
+}
+
+function updateNavLinks(active){
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    const pid = l.id ? l.id.replace('nav-','') : null;
+    l.classList.toggle('active', pid===active);
+    l.setAttribute('aria-current', pid===active ? 'page' : 'false');
+  });
+  const ddBtn = document.getElementById('services-dd-btn');
+  if(ddBtn){ ddBtn.classList.toggle('active-page', active==='services'); }
+}
+
+/* ── DROPDOWN ── */
+let ddOpen = false;
+function toggleDD(){
+  ddOpen = !ddOpen;
+  const wrap = document.getElementById('services-dd');
+  wrap.classList.toggle('open',ddOpen);
+  document.getElementById('services-dd-btn').setAttribute('aria-expanded',ddOpen);
+}
+function closeDD(){
+  ddOpen=false;
+  const wrap = document.getElementById('services-dd');
+  if(wrap) wrap.classList.remove('open');
+  const btn = document.getElementById('services-dd-btn');
+  if(btn) btn.setAttribute('aria-expanded','false');
+}
+
+document.addEventListener('click', function(e) {
+  if(!e.target.closest('#services-dd')) closeDD();
+  if(menuOpen && !e.target.closest('#mobile-menu') && !e.target.closest('.hamburger')) closeMenu();
+});
+
+/* ── MOBILE MENU ── */
+let menuOpen = false;
+function toggleMenu(){
+  menuOpen = !menuOpen;
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.querySelector('.hamburger');
+  menu.classList.toggle('open',menuOpen);
+  menu.setAttribute('aria-hidden', !menuOpen);
+  hamburger.setAttribute('aria-expanded', menuOpen);
+  const [b1,b2,b3]=['hb1','hb2','hb3'].map(id=>document.getElementById(id));
+  if(menuOpen){
+    b1.style.transform='translateY(6.5px) rotate(45deg)';
+    b2.style.opacity='0';
+    b3.style.transform='translateY(-6.5px) rotate(-45deg)';
+  } else {
+    b1.style.transform=''; b2.style.opacity=''; b3.style.transform='';
+  }
+}
+function closeMenu(){
+  menuOpen=false;
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.querySelector('.hamburger');
+  if(menu){ menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); }
+  if(hamburger) hamburger.setAttribute('aria-expanded','false');
+  const [b1,b2,b3]=['hb1','hb2','hb3'].map(id=>document.getElementById(id));
+  if(b1){ b1.style.transform=''; b2.style.opacity=''; b3.style.transform=''; }
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ if(ddOpen) closeDD(); if(menuOpen) closeMenu(); }
+});
+
+document.querySelectorAll('.nav-link, .mob-link, .dd-item').forEach(el => {
+  el.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); }
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+function initReveals(container){
+  const els = (container||document).querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'), i*75); obs.unobserve(e.target); }
+    });
+  },{threshold:0.1});
+  els.forEach(el=>obs.observe(el));
+}
+initReveals(document.getElementById('page-home'));
+
+/* ── RESPONSIVE LAYOUTS ── */
+function applyLayouts(){
+  const w = window.innerWidth;
+  const hg = document.getElementById('hero-grid');
+  const hv = document.getElementById('hero-visual');
+  if(hg){
+    hg.style.gridTemplateColumns = w >= 1024 ? '1fr 1fr' : '1fr';
+    if(hv) hv.style.display = w >= 1024 ? 'flex' : 'none';
+  }
+}
+applyLayouts();
+window.addEventListener('resize', applyLayouts);
+
+/* ── PORTFOLIO: PROGRESSIVE DISCLOSURE ── */
+function loadMoreProjects(){
+  const hiddenCards = document.querySelectorAll('.port-card-uni.port-hidden');
+  if(hiddenCards.length === 0) return;
+  hiddenCards.forEach((card, i) => {
+    card.classList.remove('port-hidden');
+    card.style.display = 'flex';
+    card.style.flexDirection = 'column';
+    card.style.animationDelay = (i * 0.12) + 's';
+    card.classList.add('port-fade-in');
+  });
+  const wrap = document.getElementById('load-more-wrap');
+  if(wrap) wrap.style.display = 'none';
+  const liveRegion = document.createElement('div');
+  liveRegion.setAttribute('role','status');
+  liveRegion.setAttribute('aria-live','polite');
+  liveRegion.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);';
+  liveRegion.textContent = hiddenCards.length + ' more projects loaded.';
+  document.body.appendChild(liveRegion);
+  setTimeout(() => liveRegion.remove(), 3000);
+}
+
+/* ── FORM ── */
+function handleSubmit(e){
+  e.preventDefault();
+  let valid = true;
+  document.querySelectorAll('.error-msg').forEach(el=>el.classList.remove('show'));
+  const name = document.getElementById('name');
+  const email = document.getElementById('email');
+  const type = document.getElementById('business-type');
+  const msg = document.getElementById('message');
+  if(!name.value.trim()||name.value.trim().length<2){ document.getElementById('name-error').classList.add('show'); valid=false; }
+  const emailRx=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRx.test(email.value.trim())){ document.getElementById('email-error').classList.add('show'); valid=false; }
+  if(!type.value){ document.getElementById('type-error').classList.add('show'); valid=false; }
+  if(!msg.value.trim()||msg.value.trim().length<20){ document.getElementById('message-error').classList.add('show'); valid=false; }
+  if(valid){
+    const btn = document.getElementById('submit-btn');
+    btn.disabled=true;
+    btn.setAttribute('aria-busy','true');
+    btn.innerHTML='<span class="material-symbols-outlined spin" style="font-size:18px;" aria-hidden="true">progress_activity</span> Sending...';
+    setTimeout(()=>{
+      const fields = document.getElementById('form-fields');
+      if(fields) fields.style.display='none';
+      const success = document.getElementById('form-success');
+      if(success) success.style.display='block';
+      btn.style.display='none';
+    }, 1800);
+  } else {
+    const firstError = document.querySelector('.error-msg.show');
+    if(firstError){ const fieldId = firstError.id.replace('-error',''); const field = document.getElementById(fieldId); if(field) field.focus(); }
+  }
+}
+</script>
+</body>
+</html>
+
